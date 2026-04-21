@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
+import Register from "./pages/Register";
 import Login from "./pages/Login";
 import AppLayout from "./components/AppLayout";
 import { useEffect, useState } from "react";
@@ -82,7 +83,18 @@ function App() {
                     )
                 }
             />
-
+            <Route
+  path="/register"
+  element={
+    userDetails ? (
+      <Navigate to="/dashboard" />
+    ) : (
+      <AppLayout>
+        <Register />
+      </AppLayout>
+    )
+  }
+/>
             <Route
                 path="/dashboard"
                 element={

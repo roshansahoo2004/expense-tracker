@@ -189,22 +189,31 @@ function Login() {
                             </div>
 
                             {/* Google Social Login */}
-                            <div className="d-flex justify-content-center w-100">
-                                <GoogleOAuthProvider
-                                    clientId={
-                                        import.meta.env.VITE_GOOGLE_CLIENT_ID
-                                    }
-                                >
-                                    <GoogleLogin
-                                        onSuccess={handleGoogleSuccess}
-                                        onError={handleGoogleFailure}
-                                        theme="outline"
-                                        shape="pill"
-                                        text="signin_with"
-                                        width="500"
-                                    />
-                                </GoogleOAuthProvider>
-                            </div>
+                            <div className="d-flex justify-content-center w-100 mt-3">
+  <div style={{ width: "100%", maxWidth: "400px" }}>
+                                {/* Register Link */}
+ <div className="d-flex justify-content-center mt-4">
+  <p className="small text-muted mb-0">
+    Don't have an account?{" "}
+    <Link to="/register" className="text-primary fw-bold">
+      Register
+    </Link>
+  </p>
+</div>
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+      <GoogleLogin
+        onSuccess={handleGoogleSuccess}
+        onError={handleGoogleFailure}
+        theme="outline"
+        shape="pill"
+        text="signin_with"
+        width="100%"
+      />
+    </GoogleOAuthProvider>
+  </div>
+</div>
+                      
+                     
 
                         </div>
                     </div>
